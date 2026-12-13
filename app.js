@@ -17,11 +17,29 @@ function update(){
  const label=[role,name,place].join('-');
  if(label.length>50)problem='昵称过长，请精简姓名或班级、城市。';
  nick.value=problem?'':label;
- el('codeHint').textContent=problem?'':'点上面的按钮复制，再到绿联的「自定义昵称」里粘贴、选文件上传，就完成了。';
+ el('codeHint').textContent=problem?'':'填好昵称，点下面的按钮复制，再到下一个页面粘贴。';
  el('copy').disabled=!!problem;el('copy').textContent='复制';
- el('problem').textContent='';el('manual').hidden=true;
+ el('problem').textContent='';el('go').textContent='复制昵称，去上传作品';
+ el('steps').hidden=true;jumping=false;
 }
 function selectNick(){nick.focus();nick.select();nick.setSelectionRange(0,nick.value.length)}
+function showSteps(msg,manual){
+ el('steps').hidden=false;
+ el('steps').classList.toggle('warn',!!manual);
+ el('stepsDone').textContent=msg;
+ el('stepsManual').hidden=!manual;
+ el('stepsAuto').hidden=!!manual;
+}
+function openNext(manual){
+ el('next').hidden=false;
+ el('next').classList.toggle('warn',!!manual);
+ el('nextTitle').textContent=manual?'昵称需要你手动复制':'✓ 昵称已复制';
+ el('nextBody').innerHTML=manual
+  ? '浏览器没让你自动复制。请长按上面框里的昵称，选「全选 → 复制」，再粘到下一个页面的昵称框里。'
+  : '<b>下一步就一件事：</b>打开的页面上有个框，写着「请输入自定义昵称（必填）」，<b>把昵称粘进这个框</b>，再选照片或视频上传。空着或随便填，作品就认不到你。';
+ el('nextNick').textContent=nick.value;
+ el('nextNick').hidden=!nick.value;
+}
 async function copy(go){
  if(jumping)return;
  if(problem){el('problem').textContent=problem;return}
@@ -31,18 +49,26 @@ async function copy(go){
   try{selectNick();ok=document.execCommand('copy')}catch{}
  }
  if(nick.value!==v)return;
- if(ok){
-  el('copy').textContent='已复制';
-  if(go){jumping=true;el('go').textContent='已复制，请在绿联云粘贴';el('manual').hidden=false;el('manualText').textContent='若未自动跳转，请点下方链接。';location.assign(el('direct').href)}
- }else{
-  el('manual').hidden=false;el('manualText').textContent='浏览器未允许自动复制。请长按或选中上方完整昵称，复制后再打开绿联云。';selectNick()
+ el('copy').textContent=ok?'已复制':'复制';
+ if(!ok)selectNick();
+ if(go){
+  jumping=true;
+  el('go').textContent='已复制，去下一页粘贴';
+  openNext(!ok);
+  return;
  }
+ showSteps(ok?'昵称已复制':'需要你手动复制昵称',!ok);
 }
 el('help').onclick=()=>el('rules').showModal();
 el('close').onclick=()=>el('rules').close();
+el('nextClose').onclick=()=>{el('next').hidden=true};
+el('nextGo').onclick=()=>{el('next').hidden=true;showSteps('昵称已复制',false)};
+el('nextAgain').onclick=()=>copy(false);
 form.addEventListener('input',update);
 form.addEventListener('change',e=>{if(e.target.name==='role')update()});
-el('copy').onclick=()=>copy(false);nick.onclick=selectNick;
+el('copy').onclick=()=>copy(false);
+el('again').onclick=()=>copy(false);
+nick.onclick=selectNick;
 form.onsubmit=e=>{e.preventDefault();copy(true)};
-window.addEventListener('pageshow',e=>{if(e.persisted){jumping=false;el('go').textContent='复制并前往上传';update()}});
+window.addEventListener('pageshow',e=>{if(e.persisted)update()});
 update()

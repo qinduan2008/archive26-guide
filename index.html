@@ -25,7 +25,7 @@
 </section>
 <section class="form">
   <h2>生成投稿昵称</h2>
-  <p class="intro">填好信息后，复制昵称并粘贴到绿联云的「自定义昵称」栏，再选择照片或视频上传。</p>
+  <p class="intro">填好信息，下面会生成你的投稿昵称。复制它，到下一个页面粘进昵称框，再选作品。</p>
   <form id="form" autocomplete="off">
     <fieldset><legend>你的身份</legend>
     <div class="choices">
@@ -38,8 +38,40 @@
     <div class="preview"><label for="nick">投稿昵称</label><input id="nick" type="text" readonly placeholder="填写后自动生成" aria-label="投稿昵称"><button id="copy" type="button" disabled>复制</button></div>
     <small id="codeHint" class="codehint"></small>
     <div id="problem" role="alert"></div>
-    <button class="submit" id="go" type="submit">复制并前往上传</button>
-    <div class="manual" hidden id="manual"><p id="manualText" role="status"></p><a id="direct" rel="noopener noreferrer" href="https://ug.link/dx4600art-x/photo/share/?id=0&amp;pagetype=invite&amp;uuid=24c413fc-f1df-46b8-ae26-e62b5c87ee39">已复制，打开绿联云</a></div>
+    <button class="submit" id="go" type="submit">复制昵称，打开绿联上传</button>
+    <div class="overlay" id="next" hidden>
+      <div class="sheet">
+        <p class="sheet-title" id="nextTitle">昵称已复制</p>
+        <p class="sheet-body" id="nextBody"></p>
+        <div class="sheet-nick" id="nextNick"></div>
+        <div class="sheet-shot">
+          <img src="./howto.jpg" alt="上传页面示意：① 昵称框 ② 选文件区" width="640" height="832">
+          <p class="sheet-cap"><b>①</b> 把昵称粘进这个框　<b>②</b> 点这里选照片/视频</p>
+        </div>
+        <p class="sheet-arrow">↓</p>
+        <a class="sheet-go" id="nextGo" rel="noopener noreferrer" target="_blank" href="https://ug.link/dx4600art-x/photo/share/?id=0&amp;pagetype=invite&amp;uuid=24c413fc-f1df-46b8-ae26-e62b5c87ee39">去粘贴昵称，然后选作品</a>
+        <button type="button" class="sheet-again" id="nextAgain">再复制一次昵称</button>
+        <button type="button" class="sheet-close" id="nextClose">先不去了</button>
+      </div>
+    </div>
+    <div class="steps" id="steps" hidden>
+      <p class="done" id="stepsDone">昵称已复制</p>
+      <div id="stepsAuto">
+        <ol>
+          <li>到刚打开的页面，点一下那个昵称输入框</li>
+          <li>长按，选<b>粘贴</b></li>
+          <li>选照片或视频上传，看到「上传完成」再关页面</li>
+        </ol>
+      </div>
+      <div id="stepsManual" hidden>
+        <p class="warnline">浏览器没让你自动复制。请长按上面的昵称框，选「全选 → 复制」，再粘到下一个页面的昵称框里。</p>
+      </div>
+      <p class="again">
+        <button type="button" id="again">再复制一次</button>
+        <span>·</span>
+        <a id="direct" rel="noopener noreferrer" target="_blank" href="https://ug.link/dx4600art-x/photo/share/?id=0&amp;pagetype=invite&amp;uuid=24c413fc-f1df-46b8-ae26-e62b5c87ee39">重新打开绿联</a>
+      </p>
+    </div>
     <small>姓名和班级或拍摄城市只在本机拼成昵称。粘贴到绿联云后，摄影社可用它核对作品。</small>
     <noscript>请开启浏览器的 JavaScript 功能生成投稿昵称。</noscript>
   </form>
