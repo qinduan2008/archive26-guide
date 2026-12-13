@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="description" content="邵一摄影社《存档2026》校园影像征集。生成投稿昵称，前往绿联云上传照片或视频。">
+<title>存档2026 · 邵一摄影社校园影像征集</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><img src="./club.jpg" alt="邵一摄影社"><button id="help" type="button">投稿须知</button></header>
+<main>
+<section class="print">
+  <div class="top"><strong>校园影像征集</strong><time>2026.12.13 — 12.25</time></div>
+  <h1><img src="./frames.jpg" alt="存档2026"></h1>
+  <div class="calendar">
+    <div><b>12.13 — 12.25</b>首轮素材征集</div>
+    <div><b>艺术节闭幕式</b>播放征集正片</div>
+    <div><b>寒假期间</b>第二轮征集</div>
+    <div><b>下学期</b>线下优秀照片展</div>
+  </div>
+</section>
+<section class="form">
+  <h2>生成投稿昵称</h2>
+  <p class="intro">填好信息后，复制昵称并粘贴到绿联云的「自定义昵称」栏，再选择照片或视频上传。</p>
+  <form id="form" autocomplete="off">
+    <fieldset><legend>你的身份</legend>
+    <div class="choices">
+      <label><input type="radio" name="role" value="在读" checked>在读生</label>
+      <label><input type="radio" name="role" value="毕业">毕业生</label>
+    </div></fieldset>
+    <label class="field">姓名<input type="text" id="name" maxlength="18" required placeholder="请输入姓名" autocomplete="off"></label>
+    <label class="field" id="classField">班级<input id="class" type="text" maxlength="18" required placeholder="例如 2503 班" autocomplete="off"></label>
+    <label class="field" id="cityField" hidden>照片或视频拍摄地（精确到市）<input id="city" type="text" maxlength="20" disabled placeholder="例如 湖南省邵阳市、北京市" autocomplete="off"><small>按拍摄城市填写，不用填住址。不同城市请分开投稿。</small></label>
+    <div class="preview"><label for="nick">投稿昵称</label><input id="nick" type="text" readonly placeholder="填写后自动生成" aria-label="投稿昵称"><button id="copy" type="button" disabled>复制</button></div>
+    <small id="codeHint" class="codehint"></small>
+    <div id="problem" role="alert"></div>
+    <button class="submit" id="go" type="submit">复制并前往上传</button>
+    <div class="manual" hidden id="manual"><p id="manualText" role="status"></p><a id="direct" rel="noopener noreferrer" href="https://ug.link/dx4600art-x/photo/share/?id=0&amp;pagetype=invite&amp;uuid=24c413fc-f1df-46b8-ae26-e62b5c87ee39">已复制，打开绿联云</a></div>
+    <small>姓名和班级或拍摄城市只在本机拼成昵称。粘贴到绿联云后，摄影社可用它核对作品。</small>
+    <noscript>请开启浏览器的 JavaScript 功能生成投稿昵称。</noscript>
+  </form>
+</section>
+</main>
+<footer><span>邵一摄影社　官方 QQ <b>3644495934</b></span><span>活动详情请查看 QQ 空间置顶动态</span></footer>
+<dialog id="rules" aria-labelledby="caption">
+ <button type="button" id="close" aria-label="关闭">×</button><h2 id="caption">投稿须知</h2>
+ <p>在读生填姓名和班级，毕业生填姓名和照片或视频拍摄地（精确到市）。昵称就是身份凭据，粘贴时请完整保留，不要手打改动。</p>
+ <p>在绿联云的「自定义昵称」栏粘贴昵称，再选择作品。请等绿联云显示上传完成后再关闭页面。生成昵称不代表已经投稿。<b>不填昵称上传的作品无法归属到人。</b></p>
+ <p>请确认你有权分享作品，并同意摄影社用于《存档2026》正片剪辑、艺术节展映及线下展览。请勿在昵称中写入手机号、住址或其他无关信息。</p>
+ <p>首轮征集为 2026 年 12 月 13 日至 25 日。艺术节闭幕式播放征集正片。寒假期间进行第二轮征集，下学期举办线下优秀照片征集作品展览，具体时间待定。</p>
+ <p>若需更正或撤回，请凭完整昵称和文件名联系摄影社官方 QQ 3644495934。</p>
+</dialog>
+</body>
+</html>
