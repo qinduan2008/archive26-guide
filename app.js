@@ -2,6 +2,8 @@
 const el=id=>document.getElementById(id),form=el('form'),nick=el('nick');
 const provinces=new Set('湖南 湖北 广东 广西 四川 河南 河北 江苏 浙江 山东 山西 云南 贵州 青海 陕西 甘肃 新疆 西藏 辽宁 黑龙江 吉林 福建 江西 海南 内蒙古 宁夏 安徽 台湾'.split(' '));
 let problem='',jumping=false;
+const UA=navigator.userAgent||'';
+const IN_APP=/MicroMessenger|QQ\/|QQBrowser|MQQBrowser|Weibo/i.test(UA);
 function update(){
  const role=form.elements.role.value,grad=role==='毕业';
  el('classField').hidden=el('class').disabled=grad;
@@ -37,6 +39,7 @@ function openNext(manual){
  el('nextBody').innerHTML=manual
   ? '浏览器没让你自动复制。请长按上面框里的昵称，选「全选 → 复制」，再粘到下一个页面的昵称框里。'
   : '<b>下一步就一件事：</b>打开的页面上有个框，写着「请输入自定义昵称（必填）」，<b>把昵称粘进这个框</b>，再选照片或视频上传。空着或随便填，作品就认不到你。';
+ if(IN_APP&&!manual)el('nextBody').innerHTML+='<span class="warnline">要在 QQ/微信里传<b>视频</b>的话，先点右上角「⋯ → 在浏览器打开」，不然可能传不上去。</span>';
  el('nextNick').textContent=nick.value;
  el('nextNick').hidden=!nick.value;
 }
@@ -70,5 +73,20 @@ el('copy').onclick=()=>copy(false);
 el('again').onclick=()=>copy(false);
 nick.onclick=selectNick;
 form.onsubmit=e=>{e.preventDefault();copy(true)};
+if(IN_APP)el('qqbar').hidden=false;
+el('copylink').onclick=async()=>{
+ const u=location.href;
+ let ok=false;
+ try{await navigator.clipboard.writeText(u);ok=true}catch{}
+ if(!ok){
+  const t=document.createElement('textarea');
+  t.value=u;t.setAttribute('readonly','');
+  t.style.position='fixed';t.style.opacity='0';
+  document.body.appendChild(t);t.select();
+  try{ok=document.execCommand('copy')}catch{}
+  t.remove();
+ }
+ el('copylink').textContent=ok?'已复制，粘到浏览器地址栏':'请手动复制地址栏网址';
+};;
 window.addEventListener('pageshow',e=>{if(e.persisted)update()});
 update()
