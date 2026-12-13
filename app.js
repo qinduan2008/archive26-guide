@@ -3,7 +3,8 @@ const el=id=>document.getElementById(id),form=el('form'),nick=el('nick');
 const provinces=new Set('湖南 湖北 广东 广西 四川 河南 河北 江苏 浙江 山东 山西 云南 贵州 青海 陕西 甘肃 新疆 西藏 辽宁 黑龙江 吉林 福建 江西 海南 内蒙古 宁夏 安徽 台湾'.split(' '));
 let problem='',jumping=false;
 const UA=navigator.userAgent||'';
-const IN_APP=/MicroMessenger|QQ\/|QQBrowser|MQQBrowser|Weibo/i.test(UA);
+const IS_WECHAT=/MicroMessenger/i.test(UA);
+const IS_QQ=!IS_WECHAT&&/(?:^|\s)QQ\/\d/i.test(UA);
 function update(){
  const role=form.elements.role.value,grad=role==='毕业';
  el('classField').hidden=el('class').disabled=grad;
@@ -39,7 +40,7 @@ function openNext(manual){
  el('nextBody').innerHTML=manual
   ? '浏览器没让你自动复制。请长按上面框里的昵称，选「全选 → 复制」，再粘到下一个页面的昵称框里。'
   : '<b>下一步就一件事：</b>打开的页面上有个框，写着「请输入自定义昵称（必填）」，<b>把昵称粘进这个框</b>，再选照片或视频上传。空着或随便填，作品就认不到你。';
- if(IN_APP&&!manual)el('nextBody').innerHTML+='<span class="warnline">要在 QQ/微信里传<b>视频</b>的话，先点右上角「⋯ → 在浏览器打开」，不然可能传不上去。</span>';
+ if(IS_QQ&&!manual)el('nextBody').innerHTML+='<span class="warnline">在 QQ 里传<b>视频</b>容易失败。先点右上角「⋯ → 在浏览器打开」，用手机浏览器上传更稳。</span>';
  el('nextNick').textContent=nick.value;
  el('nextNick').hidden=!nick.value;
 }
@@ -73,7 +74,7 @@ el('copy').onclick=()=>copy(false);
 el('again').onclick=()=>copy(false);
 nick.onclick=selectNick;
 form.onsubmit=e=>{e.preventDefault();copy(true)};
-if(IN_APP)el('qqbar').hidden=false;
+if(IS_QQ)el('qqbar').hidden=false;
 el('copylink').onclick=async()=>{
  const u=location.href;
  let ok=false;
